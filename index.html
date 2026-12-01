@@ -154,16 +154,6 @@
     }
 
     .currency-select,
-    .lang-box {
-      background: var(--charcoal-soft);
-      border: 1px solid rgba(191, 161, 129, 0.45);
-      border-radius: 999px;
-      color: var(--gold);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 500;
-      outline: none;
-    }
 
     .currency-select {
       padding: 8px 10px;
@@ -171,35 +161,66 @@
     }
 
     .lang-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      position: relative;
-      z-index: 1050;
-    }
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--charcoal-soft);
+  border: 1px solid rgba(191, 161, 129, 0.45);
+  border-radius: 999px;
+  padding: 5px 10px;
+  color: var(--gold);
+  font-size: 11.5px;
+  height: 34px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1050;
+}
 
-    .lang-box select {
-      background: transparent;
-      color: #ffffff;
-      border: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 11.5px;
-      outline: none;
-      cursor: pointer;
-      max-width: 125px;
-    }
+#google_translate_element {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
 
-    .lang-box select option {
-      background: var(--charcoal);
-      color: #ffffff;
-    }
+#google_translate_element .goog-te-gadget {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  line-height: 1 !important;
+}
 
-    .goog-te-banner-frame.skiptranslate,
-    .goog-te-balloon-frame,
-    .skiptranslate iframe {
-      display: none !important;
-    }
+#google_translate_element .goog-te-gadget span,
+#google_translate_element .goog-te-gadget a,
+#google_translate_element img.goog-te-gadget-icon {
+  display: none !important;
+}
+
+#google_translate_element select.goog-te-combo {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  cursor: pointer;
+  padding: 2px 4px !important;
+  margin: 0 !important;
+  max-width: 110px;
+  height: auto !important;
+}
+
+#google_translate_element select.goog-te-combo option {
+  background: var(--charcoal);
+  color: #ffffff;
+}
+
+.goog-te-banner-frame.skiptranslate,
+.goog-te-balloon-frame,
+.skiptranslate iframe {
+  display: none !important;
+      }
+      
 
     .cart-pill-btn {
       background: var(--gold);
@@ -942,9 +963,11 @@
           <option value="USD">USD</option>
         </select>
 
-        <div class="lang-box" title="Select Language">
-          <i class="fa-solid fa-language"></i>
-          <div id="google_translate_element">
+       <div class="lang-box" title="Select Language">
+  <i class="fa-solid fa-language"></i>
+  <div id="google_translate_element"></div>
+       </div>
+        
             <select id="fallbackLangSelect" onchange="handleFallbackLang(this.value)" aria-label="Language">
               <option value="">Language</option>
               <option value="en">English</option>
@@ -1509,19 +1532,22 @@
       setTimeout(() => location.reload(), 500);
     };
 
-    function googleTranslateElementInit() {
-      try {
-        new google.translate.TranslateElement(
-          {
-            pageLanguage: "en",
-            autoDisplay: false
-          },
-          "google_translate_element"
-        );
-      } catch (err) {
-        console.warn("Translate widget fallback active");
-      }
+   function googleTranslateElementInit() {
+  try {
+    new google.translate.TranslateElement(
+      {
+        pageLanguage: "en",
+        includedLanguages: "en,hi,bn,mr,ta,te,gu,kn,ml,pa,ur,es,fr,de,ar,ja,ko,zh-CN,pt,ru",
+        layout: google.translate.TranslateElement.InlineLayout.DROPDOWN,
+        autoDisplay: false
+      },
+      "google_translate_element"
+    );
+  } catch (err) {
+    console.warn("Translate widget error:", err);
+  }
     }
+    
 
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
