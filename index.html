@@ -1601,6 +1601,11 @@
     
       
     loadFirestoreProducts();
+      const snap = await getDocs(collection(db, "products"));
+if (typeof showToast === "function") {
+  showToast("FS Docs: " + snap.size);
+}
+      
   </script>
 </body>
 </html>
