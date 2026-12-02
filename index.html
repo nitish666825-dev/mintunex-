@@ -1593,9 +1593,12 @@
       }
     }
   } catch (err) {
-    console.warn("Firestore load failed, keeping default products:", err);
-  }
+      console.error("Firestore error:", err);
+      if (typeof showToast === "function") {
+        showToast("FS Err: " + (err.code || err.message || err));
+      }
     }
+    
       
     loadFirestoreProducts();
   </script>
