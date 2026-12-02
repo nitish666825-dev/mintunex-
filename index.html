@@ -1574,24 +1574,29 @@
     const db = getFirestore(app);
 
     async function loadFirestoreProducts() {
-      try {
-        const snap = await getDocs(collection(db, "products"));
-        if (!snap.empty) {
-          const fsProducts = snap.docs.map(item => ({
-            id: item.id,
-            ...item.data()
-          }));
-          products = fsProducts;
-          window.products = fsProducts;
-          if (typeof window.applyFilters === "function") {
-            window.applyFilters();
-          }
-        }
-      } catch (err) {
-        console.warn("Firestore load failed, keeping default products:", err);
+  try {
+    const snap = await getDocs(collection(db, "products"));
+    if (!snap.empty) {
+      const fsProducts = snap.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+      }));
+      const existingIds = new Set(fsProducts.map(p => String(p.id)));
+      const merged = [
+        ...fsProducts,
+        ...defaultProducts.filter(p => !existingIds.has(String(p.id)))
+      ];
+      products = merged;
+      window.products = merged;
+      if (typeof window.applyFilters === "function") {
+        window.applyFilters();
       }
     }
-
+  } catch (err) {
+    console.warn("Firestore load failed, keeping default products:", err);
+  }
+    }
+      
     loadFirestoreProducts();
   </script>
 </body>
