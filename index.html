@@ -1604,7 +1604,13 @@
       const snap = await getDocs(collection(db, "products"));
 if (typeof showToast === "function") {
   showToast("FS Docs: " + snap.size);
-}
+    }
+      if (typeof window.applyFilters === "function") {
+  window.applyFilters();
+} else if (typeof window.displayProducts === "function") {
+  window.displayProducts(merged);
+        }
+      
       
   </script>
 </body>
