@@ -1560,7 +1560,7 @@
   <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, getDocsFromServer } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-    
+
   const firebaseConfig = {
     apiKey: "AIzaSyAzGvExTsHZO0jnPuLmE57BSZSS7PP1hDw",
     authDomain: "mintunex---mn-enterprises.firebaseapp.com",
@@ -1575,7 +1575,7 @@
 
   async function loadFirestoreProducts() {
     try {
-      const snap = await getDocs(collection(db, "products"));
+      const snap = await getDocsFromServer(collection(db, "products"));
       if (typeof showToast === "function") {
         showToast(firebaseConfig.projectId + " | Docs: " + snap.size);
       }
@@ -1616,7 +1616,8 @@
   }
 
   window.addEventListener("load", loadFirestoreProducts);
-    </script>
+  </script>
+  
   
 </body>
 </html>
