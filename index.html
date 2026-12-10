@@ -1577,7 +1577,7 @@
     try {
       const snap = await getDocs(collection(db, "products"));
       if (typeof showToast === "function") {
-        showToast("FS Docs: " + snap.size);
+        showToast(firebaseConfig.projectId + " | Docs: " + snap.size);
       }
 
       if (!snap.empty) {
@@ -1616,8 +1616,7 @@
   }
 
   window.addEventListener("load", loadFirestoreProducts);
+    </script>
   
-      
-  </script>
 </body>
 </html>
