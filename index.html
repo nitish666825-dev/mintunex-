@@ -1558,59 +1558,65 @@
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAzGvExTsHZO0jnPuLmE57BSZSS7PP1hDw",
-      authDomain: "mintunex---mn-enterprises.firebaseapp.com",
-      projectId: "mintunex---mn-enterprises",
-      storageBucket: "mintunex---mn-enterprises.firebasestorage.app",
-      messagingSenderId: "489419086086",
-      appId: "1:489419086086:web:6cf6e5bfbed6c192b06687"
-    };
+  const firebaseConfig = {
+    apiKey: "AIzaSyAzGvExTsHZO0jnPuLmE57BSZSS7PP1hDw",
+    authDomain: "mintunex---mn-enterprises.firebaseapp.com",
+    projectId: "mintunex---mn-enterprises",
+    storageBucket: "mintunex---mn-enterprises.firebasestorage.app",
+    messagingSenderId: "489419086086",
+    appId: "1:489419086086:web:6cf6e5bfbed6c192b06687"
+  };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
 
-    async function loadFirestoreProducts() {
-  try {
-    const snap = await getDocs(collection(db, "products"));
-    if (!snap.empty) {
-      const fsProducts = snap.docs.map(item => ({
-        id: item.id,
-        ...item.data()
-      }));
-      const existingIds = new Set(fsProducts.map(p => String(p.id)));
-      const merged = [
-        ...fsProducts,
-        ...defaultProducts.filter(p => !existingIds.has(String(p.id)))
-      ];
-      products = merged;
-      window.products = merged;
-      if (typeof window.applyFilters === "function") {
-        window.applyFilters();
+  async function loadFirestoreProducts() {
+    try {
+      const snap = await getDocs(collection(db, "products"));
+      if (typeof showToast === "function") {
+        showToast("FS Docs: " + snap.size);
       }
-    }
-  } catch (err) {
+
+      if (!snap.empty) {
+        const fsProducts = snap.docs.map(item => ({
+          id: String(item.id),
+          ...item.data()
+        }));
+
+        const baseList = Array.isArray(window.products)
+          ? window.products
+          : (typeof defaultProducts !== "undefined" ? defaultProducts : []);
+
+        const existingIds = new Set(fsProducts.map(p => String(p.id)));
+        const merged = [
+          ...fsProducts,
+          ...baseList.filter(p => !existingIds.has(String(p.id)))
+        ];
+
+        window.products = merged;
+        if (typeof products !== "undefined") {
+          products = merged;
+        }
+
+        if (typeof window.applyFilters === "function") {
+          window.applyFilters();
+        } else if (typeof window.displayProducts === "function") {
+          window.displayProducts(merged);
+        }
+      }
+    } catch (err) {
       console.error("Firestore error:", err);
       if (typeof showToast === "function") {
         showToast("FS Err: " + (err.code || err.message || err));
       }
     }
-    
-      
-    loadFirestoreProducts();
-      const snap = await getDocs(collection(db, "products"));
-if (typeof showToast === "function") {
-  showToast("FS Docs: " + snap.size);
-    }
-      if (typeof window.applyFilters === "function") {
-  window.applyFilters();
-} else if (typeof window.displayProducts === "function") {
-  window.displayProducts(merged);
-        }
-      
+  }
+
+  window.addEventListener("load", loadFirestoreProducts);
+  
       
   </script>
 </body>
